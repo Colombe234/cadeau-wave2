@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonus de Cadeau Wave</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .bonus-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="%23FFD700" opacity="0.3"/></svg>');
+            background-size: 50% 100%;
+            animation: wave 2s linear infinite;
+            z-index: 1;
+        }
+
+        .wave:nth-child(2) {
+            bottom: 10px;
+            opacity: 0.5;
+            animation: wave 2s linear infinite reverse;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="%23FF69B4" opacity="0.3"/></svg>');
+        }
+
+        .wave:nth-child(3) {
+            bottom: 20px;
+            opacity: 0.3;
+            animation: wave 2s linear infinite;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="%231E90FF" opacity="0.3"/></svg>');
+        }
+
+        @keyframes wave {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 1200px 0;
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .gift-emoji {
+            font-size: 80px;
+            animation: bounce 0.6s ease-in-out infinite;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .bonus-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .bonus-amount {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FF69B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .bonus-label {
+            font-size: 16px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .claim-button {
+            position: relative;
+            z-index: 15;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .claim-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .claim-button:active {
+            transform: translateY(0);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .admin-section {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+
+        .admin-button {
+            padding: 12px 20px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-button:hover {
+            background: #555;
+            transform: translateY(-2px);
+        }
+
+        .admin-modal {
+            display: none;
+            position: fixed;
+            z-index: 101;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            overflow-y: auto;
+        }
+
+        .admin-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .admin-header {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-admin {
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .close-admin:hover {
+            color: #333;
+        }
+
+        .bonus-request {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .code-display {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 8px 0;
+            font-family: monospace;
+            font-weight: bold;
+            color: #333;
+            word-break: break-all;
+        }
+
+        .request-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .no-requests {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+
+        .password-modal {
+            display: none;
+        }
+
+        .password-content {
+            background-color: white;
+            margin: 20% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 350px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .password-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .password-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .password-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-access {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-access:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-back {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-back:hover {
+            background: #e0e0e0;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="bonus-container">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="content">
+                <span class="gift-emoji">🎁</span>
+                <div class="bonus-text">BONUS CADEAU</div>
+                <div class="bonus-amount">+500</div>
+                <div class="bonus-label">Points</div>
+            </div>
+        </div>
+        <button class="claim-button" onclick="openClaimModal()">Réclamer le Bonus</button>
+    </div>
+
+    <!-- Modal de réclamation du bonus -->
+    <div id="claimModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">🎁 Réclamer le Bonus</div>
+            <div class="form-group">
+                <label for="userEmail">Email ou Identifiant Wave :</label>
+                <input type="email" id="userEmail" placeholder="exemple@wave.com">
+            </div>
+            <div class="form-group">
+                <label for="userPhone">Numéro de Téléphone :</label>
+                <input type="tel" id="userPhone" placeholder="+33 6 12 34 56 78">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-confirm" onclick="submitBonus()">Confirmer</button>
+                <button class="btn-cancel" onclick="closeClaimModal()">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton Admin -->
+    <div class="admin-section">
+        <button class="admin-button" onclick="openAdminPanel()">👨‍💼 Admin</button>
+    </div>
+
+    <!-- Modal Admin -->
+    <div id="adminModal" class="modal admin-modal">
+        <div class="admin-content">
+            <div class="admin-header">
+                📊 Panneau Administrateur
+                <span class="close-admin" onclick="closeAdminPanel()">&times;</span>
+            </div>
+            <div id="requestsList"></div>
+        </div>
+    </div>
+
+    <!-- Modal Mot de Passe Admin -->
+    <div id="passwordModal" class="modal password-modal">
+        <div class="password-content">
+            <div class="password-title">🔐 Accès Admin</div>
+            <div class="error-message" id="errorMessage">❌ Mot de passe incorrect</div>
+            <input type="password" id="passwordInput" class="password-input" placeholder="Entrez le mot de passe" onkeyup="handlePasswordKeyup(event)">
+            <div class="password-buttons">
+                <button class="btn-access" onclick="verifyPassword()">Accéder</button>
+                <button class="btn-back" onclick="closePasswordModal()">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Stockage des demandes de bonus
+        let bonusRequests = JSON.parse(localStorage.getItem('bonusRequests')) || [];
+
+        function generateSecretCode() {
+            return 'WV' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        function generateConfirmationCode() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        function openClaimModal() {
+            document.getElementById('claimModal').style.display = 'block';
+            document.getElementById('userEmail').focus();
+        }
+
+        function closeClaimModal() {
+            document.getElementById('claimModal').style.display = 'none';
+            document.getElementById('userEmail').value = '';
+            document.getElementById('userPhone').value = '';
+        }
+
+        function submitBonus() {
+            const email = document.getElementById('userEmail').value.trim();
+            const phone = document.getElementById('userPhone').value.trim();
+            
+            if (!email) {
+                alert('❌ Veuillez entrer votre email ou identifiant Wave');
+                return;
+            }
+
+            if (!phone) {
+                alert('❌ Veuillez entrer votre numéro de téléphone');
+                return;
+            }
+
+            // Vérifier format du numéro (simple validation)
+            const phoneRegex = /^[\d\s\-\+()]+$/;
+            if (!phoneRegex.test(phone)) {
+                alert('❌ Veuillez entrer un numéro de téléphone valide');
+                return;
+            }
+
+            // Générér les codes
+            const secretCode = generateSecretCode();
+            const confirmationCode = generateConfirmationCode();
+
+            // Créer la demande
+            const bonusRequest = {
+                email: email,
+                phone: phone,
+                secretCode: secretCode,
+                confirmationCode: confirmationCode,
+                timestamp: new Date().toLocaleString('fr-FR'),
+                amount: 500
+            };
+
+            // Ajouter à la liste
+            bonusRequests.push(bonusRequest);
+            localStorage.setItem('bonusRequests', JSON.stringify(bonusRequests));
+
+            // Afficher les codes au client
+            alert(`✅ Bonus demandé avec succès !\n\nCode Secret : ${secretCode}\nCode de Confirmation : ${confirmationCode}\n\nRedirection vers votre compte...`);
+
+            // Animation et redirection
+            createParticles();
+            closeClaimModal();
+            setTimeout(() => {
+                window.location.href = 'https://wave.com';
+            }, 1500);
+        }
+
+        function openAdminPanel() {
+            document.getElementById('passwordModal').style.display = 'block';
+            document.getElementById('passwordInput').focus();
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function verifyPassword() {
+            const password = document.getElementById('passwordInput').value;
+            const correctPassword = 'naho225';
+
+            if (password === correctPassword) {
+                closePasswordModal();
+                document.getElementById('adminModal').style.display = 'block';
+                displayBonusRequests();
+            } else {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+
+        function handlePasswordKeyup(event) {
+            if (event.key === 'Enter') {
+                verifyPassword();
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        function displayBonusRequests() {
+            const requestsList = document.getElementById('requestsList');
+            
+            if (bonusRequests.length === 0) {
+                requestsList.innerHTML = '<div class="no-requests">Aucune demande de bonus pour le moment.</div>';
+                return;
+            }
+
+            let html = '<h3 style="color: #333; margin-bottom: 20px;">Demandes de Bonus Reçues :</h3>';
+            
+            bonusRequests.forEach((request, index) => {
+                html += `
+                    <div class="bonus-request">
+                        <div class="request-label">#${index + 1} - ${request.email}</div>
+                        <div style="font-size: 12px; color: #666;">� Téléphone : ${request.phone}</div>
+                        <div style="font-size: 12px; color: #666;">�📅 ${request.timestamp}</div>
+                        <div style="margin-top: 10px;">
+                            <div style="font-size: 12px; color: #666;">Code Secret :</div>
+                            <div class="code-display">${request.secretCode}</div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div style="font-size: 12px; color: #666;">Code de Confirmation :</div>
+                            <div class="code-display">${request.confirmationCode}</div>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 14px; color: #667eea;">💰 Bonus : +${request.amount} points</div>
+                    </div>
+                `;
+            });
+
+            // Bouton pour effacer les données
+            html += `<button onclick="clearAllRequests()" style="width: 100%; padding: 10px; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 20px;">🗑️ Effacer toutes les demandes</button>`;
+
+            requestsList.innerHTML = html;
+        }
+
+        function clearAllRequests() {
+            if (confirm('Êtes-vous sûr de vouloir effacer toutes les demandes ?')) {
+                bonusRequests = [];
+                localStorage.removeItem('bonusRequests');
+                displayBonusRequests();
+            }
+        }
+
+        function createParticles() {
+            const container = document.querySelector('.bonus-container');
+            const particleContainer = document.createElement('div');
+            particleContainer.className = 'particles';
+            container.appendChild(particleContainer);
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = ['🎁', '⭐', '🌟', '✨'][Math.floor(Math.random() * 4)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `fall ${2 + Math.random()}s linear forwards`;
+                particleContainer.appendChild(particle);
+            }
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(300px) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Fermer modals si on clique en dehors
+        window.onclick = function(event) {
+            const claimModal = document.getElementById('claimModal');
+            const adminModal = document.getElementById('adminModal');
+            const passwordModal = document.getElementById('passwordModal');
+            
+            if (event.target === claimModal) {
+                closeClaimModal();
+            }
+            if (event.target === adminModal) {
+                closeAdminPanel();
+            }
+            if (event.target === passwordModal) {
+                closePasswordModal();
+            }
+        }
+    </script>
+</body>
+</html>
